@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/archivo";
+import "@fontsource/anton/400.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileCallBar } from "@/components/layout/MobileCallBar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pacificautobody.com"),
@@ -64,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className="min-h-screen flex flex-col font-sans"
+        className="min-h-screen flex flex-col font-sans pb-[76px] lg:pb-0"
       >
         {/* JSON-LD for Local Business SEO */}
         <script
@@ -115,6 +119,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MobileCallBar />
       </body>
     </html>
   );

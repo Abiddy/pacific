@@ -1,62 +1,133 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
 
-  --color-ink: #0a1626;
-  --color-navy: #0f2744;
-  --color-navy-2: #16345a;
-  --color-brand: #1f63d6;
-  --color-brand-dark: #174fae;
-  --color-brand-light: #e8f0fd;
-  --color-gold: #e6a817;
-  --color-paper: #f6f7f9;
-  --color-line: #e3e7ed;
-  --color-muted: #5b6676;
+  /* Palette */
+  --color-cream: #fcf1cf;
+  --color-ink: #1d1d1d;
+  --color-night: #0f1720;
+  --color-orange: #ec6a32;
+  --color-orange-dark: #cf5420;
+  --color-sun: #f3d55b;
+  --color-mint: #d9f8b8;
+  --color-blush: #f7d4d1;
+  --color-sky: #bdeefb;
+  --color-lilac: #d9cbf8;
+  --color-peach: #f0a382;
+  --color-butter: #fbe9ae;
+
+  /* Semantic aliases used by forms/legal pages */
+  --color-brand: #ec6a32;
+  --color-brand-dark: #cf5420;
+  --color-brand-light: #fde7dc;
+  --color-navy: #1d1d1d;
+  --color-paper: #fcf1cf;
+  --color-line: #e5d9b8;
+  --color-muted: #5f5a4e;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 80px;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-cream);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
+@layer base {
 h1,
 h2,
-h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
 }
 
-.eyebrow {
+@layer components {
+/* Fluid display sizes: scale smoothly from phones to desktop */
+.text-hero {
+  font-size: clamp(3.4rem, 15vw, 8rem);
+}
+.text-section {
+  font-size: clamp(2.75rem, 10vw, 4.75rem);
+}
+}
+
+@layer components {
+.btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-brand);
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #000;
+}
+.btn-outline {
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-light {
+  background: #fff;
+  color: var(--color-ink);
+}
+.btn-light:hover {
+  background: var(--color-cream);
 }
 
-.eyebrow::before {
-  content: "";
-  width: 1.5rem;
-  height: 2px;
-  background: currentColor;
+.tagline {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+}
+
+/* FAQ accordion (native <details>) */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 3px solid var(--color-orange);
   outline-offset: 3px;
 }
 
@@ -70,18 +141,29 @@ h3,
   z-index: 100;
   font-weight: 600;
 }
-
 .skip-link:focus {
   top: 0;
 }
 
 ::selection {
-  background: var(--color-brand);
+  background: var(--color-orange);
   color: #fff;
 }
 
-/* Legal / long-form pages keep readable link styling */
-.prose-page a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@layer components {
+@media (min-width: 1024px) {
+  .text-hero {
+    font-size: clamp(4rem, 8.4vw, 8rem);
+  }
+}
 }

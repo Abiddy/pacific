@@ -43,7 +43,7 @@ function Field({
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          "h-12 w-full rounded-lg border bg-white px-4 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/15",
+          "h-12 w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/15",
           error ? "border-red-500" : "border-line"
         )}
         {...props}
@@ -118,9 +118,9 @@ export default function ContactPage() {
         intro="Send a few photos and your vehicle details, and we'll get back to you with next steps, usually the same business day. Prefer to talk? Call or text us anytime during business hours."
       />
 
-      <section className="bg-paper py-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_360px]">
-          <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-white p-6 md:p-10">
+      <section className="bg-cream pb-16 md:pb-24">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 lg:gap-10 lg:grid-cols-[1fr_360px]">
+          <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-white p-5 sm:p-8 md:p-10">
             {status === "success" && (
               <div role="status" className="mb-8 flex gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
@@ -141,7 +141,7 @@ export default function ContactPage() {
             )}
 
             <fieldset>
-              <legend className="font-display text-xl font-bold">Your information</legend>
+              <legend className="font-display text-2xl tracking-wide">Your information</legend>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <Field id="first-name" label="First name" autoComplete="given-name" error={errors["first-name"]} />
                 <Field id="last-name" label="Last name" autoComplete="family-name" error={errors["last-name"]} />
@@ -151,7 +151,7 @@ export default function ContactPage() {
             </fieldset>
 
             <fieldset className="mt-10 border-t border-line pt-8">
-              <legend className="font-display text-xl font-bold">Your vehicle</legend>
+              <legend className="font-display text-2xl tracking-wide">Your vehicle</legend>
               <div className="mt-5 grid gap-5 sm:grid-cols-3">
                 <Field id="vehicle-year" label="Year" inputMode="numeric" placeholder="2021" error={errors["vehicle-year"]} />
                 <Field id="vehicle-make" label="Make" placeholder="Toyota" error={errors["vehicle-make"]} />
@@ -171,7 +171,7 @@ export default function ContactPage() {
             </fieldset>
 
             <fieldset className="mt-10 border-t border-line pt-8">
-              <legend className="font-display text-xl font-bold">Photos</legend>
+              <legend className="font-display text-2xl tracking-wide">Photos</legend>
               <p className="mt-1 text-sm text-muted">Optional, but photos help us give you a faster, more accurate estimate.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {uploads.map((u) => {
@@ -212,7 +212,7 @@ export default function ContactPage() {
             </fieldset>
 
             <fieldset className="mt-10 border-t border-line pt-8">
-              <legend className="font-display text-xl font-bold">How can we help?</legend>
+              <legend className="font-display text-2xl tracking-wide">How can we help?</legend>
               <div className="mt-5 grid gap-5">
                 <div>
                   <label htmlFor="subject" className="mb-1.5 block text-sm font-semibold text-ink">
@@ -222,7 +222,7 @@ export default function ContactPage() {
                     id="subject"
                     name="subject"
                     defaultValue="estimate"
-                    className="h-12 w-full rounded-lg border border-line bg-white px-4 text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+                    className="h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                   >
                     <option value="estimate">Free estimate request</option>
                     <option value="insurance">Insurance claim question</option>
@@ -239,7 +239,7 @@ export default function ContactPage() {
                     name="message"
                     rows={5}
                     placeholder="e.g. Rear-ended at a stop light, rear bumper and trunk are pushed in."
-                    className="w-full rounded-lg border border-line bg-white px-4 py-3 text-ink outline-none placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                    className="w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink outline-none placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
               </div>
@@ -248,7 +248,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-10 flex w-full items-center justify-center gap-2 rounded-lg bg-brand py-4 text-lg font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
+              className="mt-10 flex w-full items-center justify-center gap-2 btn btn-dark !min-h-[56px] !text-sm py-4 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
             >
               {submitting ? (
                 <>
@@ -262,23 +262,23 @@ export default function ContactPage() {
           </form>
 
           <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
-            <div className="rounded-2xl bg-navy p-7 text-white">
-              <h2 className="text-xl font-bold">Rather talk to someone?</h2>
+            <div className="rounded-3xl bg-ink p-7 text-white">
+              <h2 className="font-display text-3xl tracking-wide">Rather talk to someone?</h2>
               <p className="mt-2 text-sm text-white/70">Call or text and a real person at the shop will help you.</p>
               <a
                 href={site.phoneHref}
-                className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-white py-3.5 font-semibold text-navy hover:bg-brand-light"
+                className="mt-5 btn btn-light w-full"
               >
                 <Phone className="h-4 w-4" /> {site.phone}
               </a>
               <a
                 href={site.smsHref}
-                className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-white/30 py-3.5 font-semibold text-white hover:bg-white/10"
+                className="mt-3 btn w-full border-2 border-white/40 text-white hover:bg-white/10"
               >
                 <MessageSquare className="h-4 w-4" /> Send a text
               </a>
             </div>
-            <div className="rounded-2xl border border-line bg-white p-7">
+            <div className="rounded-3xl border border-line bg-white p-7">
               <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="flex gap-3 hover:text-brand">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 <span>
