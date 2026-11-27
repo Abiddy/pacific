@@ -1,23 +1,29 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const esc = (v: FormDataEntryValue | null) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export async function POST(req: Request) {
   try {
+    if (!process.env.RESEND_API_KEY) {
+      console.error('RESEND_API_KEY is not set');
+      return NextResponse.json({ error: 'Email is not configured' }, { status: 500 });
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const formData = await req.formData();
     
-    const firstName = formData.get("first-name") as string;
-    const lastName = formData.get("last-name") as string;
-    const email = formData.get("email") as string;
-    const phone = formData.get("phone") as string;
-    const vehicleMake = formData.get("vehicle-make") as string;
-    const vehicleModel = formData.get("vehicle-model") as string;
-    const vehicleYear = formData.get("vehicle-year") as string;
-    const vin = formData.get("vin") as string;
-    const insurance = formData.get("insurance") as string;
-    const subject = formData.get("subject") as string;
-    const message = formData.get("message") as string;
+    const firstName = esc(formData.get("first-name"));
+    const lastName = esc(formData.get("last-name"));
+    const email = esc(formData.get("email"));
+    const phone = esc(formData.get("phone"));
+    const vehicleMake = esc(formData.get("vehicle-make"));
+    const vehicleModel = esc(formData.get("vehicle-model"));
+    const vehicleYear = esc(formData.get("vehicle-year"));
+    const vin = esc(formData.get("vin"));
+    const insurance = esc(formData.get("insurance"));
+    const subject = esc(formData.get("subject"));
+    const message = esc(formData.get("message"));
 
     // Handle File Attachments
     const attachments = [];
@@ -37,7 +43,7 @@ export async function POST(req: Request) {
     const { data, error } = await resend.emails.send({
       from: 'Pacific Auto Body <onboarding@resend.dev>',
       to: [process.env.CONTACT_EMAIL || 'Contactpacificab@gmail.com'],
-      replyTo: email,
+      replyTo: String(formData.get('email') ?? ''),
       subject: `New Estimate Request: ${vehicleYear} ${vehicleMake} ${vehicleModel}`,
       attachments: attachments,
       html: `

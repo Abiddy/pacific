@@ -1,32 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display, Syne } from "next/font/google";
-import Script from "next/script";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/archivo";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-syne",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-playfair",
-  style: ["italic", "normal"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pacificautobody.com"),
@@ -53,7 +30,7 @@ export const metadata: Metadata = {
     description: "Expert auto body and collision repair in Gardena, CA. 25+ years experience, 5-year warranty, 100% free estimates.",
     images: [
       {
-        url: "/a1.jpg",
+        url: "/img/shop-floor.jpg",
         width: 1200,
         height: 630,
         alt: "Pacific Auto Body Repair Workshop",
@@ -64,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pacific Auto Body | Expert Collision Repair in Gardena, CA",
     description: "Expert auto body and collision repair in Gardena, CA. 25+ years experience, 5-year warranty.",
-    images: ["/a1.jpg"],
+    images: ["/img/shop-floor.jpg"],
   },
   robots: {
     index: true,
@@ -85,12 +62,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${syne.variable} ${playfair.variable}`}>
-      <head>
-        <link rel="preload" href="/mercedes.glb" as="fetch" crossOrigin="anonymous" />
-      </head>
+    <html lang="en">
       <body
-        className="antialiased min-h-screen flex flex-col font-sans"
+        className="min-h-screen flex flex-col font-sans"
       >
         {/* JSON-LD for Local Business SEO */}
         <script
@@ -100,35 +74,32 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "AutoBodyShop",
               "name": "Pacific Auto Body",
-              "image": "https://pacificautobody.com/a1.jpg",
+              "image": "https://pacificautobody.com/img/shop-floor.jpg",
               "@id": "https://pacificautobody.com",
               "url": "https://pacificautobody.com",
               "telephone": "(424) 208-2113",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "13501 S Western Ave",
+                "streetAddress": "17014 S Western Ave",
                 "addressLocality": "Gardena",
                 "addressRegion": "CA",
-                "postalCode": "90249",
+                "postalCode": "90247",
                 "addressCountry": "US"
               },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 33.9085,
-                "longitude": -118.3089
-              },
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday"
-                ],
-                "opens": "08:00",
-                "closes": "17:00"
-              },
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  "opens": "08:00",
+                  "closes": "17:00"
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Saturday"],
+                  "opens": "08:00",
+                  "closes": "12:00"
+                }
+              ],
               "sameAs": [
                 "https://www.facebook.com/pacificautobody",
                 "https://www.instagram.com/pacificautobody"
@@ -136,28 +107,14 @@ export default function RootLayout({
             })
           }}
         />
-        <SmoothScroll>
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          
-          <Navbar />
-          
-          <main id="main-content" className="flex-grow">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Navbar />
+        <main id="main-content" className="flex-grow">
           {children}
-          </main>
-          
-          <Footer />
-        </SmoothScroll>
-
-        {/* UserWay Accessibility Widget - Load lazily */}
-        <Script
-          id="userway-accessibility"
-          strategy="lazyOnload"
-          src="https://cdn.userway.org/widget.js"
-          data-account="REPLACE_WITH_YOUR_ID"
-          data-position="3" 
-        />
+        </main>
+        <Footer />
       </body>
     </html>
   );
